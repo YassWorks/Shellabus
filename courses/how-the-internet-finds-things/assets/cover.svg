@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace">
+  <rect width="1280" height="720" fill="#14171c"/>
+  <g stroke="#232830" stroke-width="2">
+    <path d="M0 120H1280M0 240H1280M0 360H1280M0 480H1280M0 600H1280"/>
+    <path d="M160 0V720M320 0V720M480 0V720M640 0V720M800 0V720M960 0V720M1120 0V720"/>
+  </g>
+  <path d="M240 540C240 360 420 380 560 360S820 330 860 240 960 180 1040 180" fill="none" stroke="#f2b45a" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 24"/>
+  <g>
+    <rect x="96" y="492" width="372" height="96" rx="18" fill="#f2b45a"/>
+    <text x="282" y="552" fill="#14171c" font-size="38" font-weight="700" text-anchor="middle">bakery.example</text>
+  </g>
+  <g>
+    <rect x="450" y="312" width="340" height="96" rx="18" fill="#1d222a" stroke="#dfe4ea" stroke-width="4"/>
+    <text x="620" y="373" fill="#f4f6f8" font-size="40" font-weight="700" text-anchor="middle">203.0.113.24</text>
+  </g>
+  <g>
+    <rect x="980" y="96" width="196" height="196" rx="24" fill="#1d222a" stroke="#dfe4ea" stroke-width="4"/>
+    <path d="M1012 146H1144M1012 194H1144M1012 242H1144" stroke="#4a525e" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="1128" cy="146" r="7" fill="#6fd3a0"/>
+    <circle cx="1128" cy="194" r="7" fill="#6fd3a0"/>
+    <circle cx="1128" cy="242" r="7" fill="#f2b45a"/>
+  </g>
+</svg>

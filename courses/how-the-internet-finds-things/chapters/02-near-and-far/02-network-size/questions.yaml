@@ -1,0 +1,57 @@
+- type: number
+  prompt: Four bits give 16 combinations. How many do five bits give?
+  answer: 2^5
+  unit: combinations
+  explanation: One more bit always doubles the count, so 16 becomes 32. There is no need to list them.
+
+- type: text
+  prompt: All addresses in the network of a school start with `10.20.30`, and the last number is free. Write this network in the short form, with all four numbers and a slash.
+  answers: [10.20.30.0/24]
+  hint: The short form starts with the first address of the block. Then count the fixed bits, 8 for each number.
+  explanation: Three fixed numbers of 8 bits make 24, and the first address of the block ends in 0.
+
+- type: order
+  prompt: Put these networks in order, from the fewest addresses to the most.
+  items: [10.0.0.0/30, 10.0.0.0/26, 10.0.0.0/24, 10.0.0.0/16]
+  explanation: The larger the number after the slash, the smaller the network. A /30 has 4 addresses, and a /16 has 65,536.
+
+- type: number
+  prompt: How many machines fit in a /28 network?
+  answer: 2^(32-28) - 2
+  unit: machines
+  hint: Work out the free bits first. Then remember that two addresses are taken.
+  explanation: |
+    A /28 leaves 4 bits free, which makes $$2^4 = 16$$ addresses. The first and the last have a job of their own, so 14 are left for machines.
+
+- type: choice
+  prompt: A school needs one network for 300 laptops and a router. Which is the smallest that works?
+  options:
+    - text: /22
+      why: It works, with 1,022 places, but a smaller one is enough.
+    - text: /23
+      correct: true
+    - text: /24
+      why: Only 254 machines fit.
+    - text: /25
+      why: Only 126 machines fit. A larger number does not mean a larger network.
+  explanation: A /24 has 256 addresses, which is too few. One fixed bit less doubles that to 512, and 510 of them are for machines.
+
+- type: number
+  prompt: A company needs a network with exactly 1,024 addresses. Which number belongs after the slash?
+  answer: 32 - log2(1024)
+  keys: ["-", "+", "*", "/", "^", "log2"]
+  hint: How often do you have to double 1 until you reach 1,024? Each time takes one free bit.
+  explanation: Ten doublings lead from 1 to 1,024, so 10 bits are free. The other 22 of the 32 are fixed.
+
+- type: choice
+  prompt: The guest wifi of another cafe is a /27. On a rainy Saturday, guest number 30 connects, sees full signal, and cannot open anything. The other 29 are fine. The router uses one of the addresses itself. What is the best explanation?
+  options:
+    - text: All addresses in the network are taken
+      correct: true
+    - text: The line to the internet is down
+      why: Then the other 29 guests would be offline too.
+    - text: The public address of the cafe is used up
+      why: Everyone behind the router shares it, so it never runs out.
+    - text: A phone in another cafe has the same private address
+      why: Private addresses repeat from building to building without any trouble.
+  explanation: A /27 has 32 addresses, 30 of them for machines. The router takes one, and 29 guests take the rest. Number 30 gets a signal but no address.

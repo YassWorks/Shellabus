@@ -1,0 +1,113 @@
+- type: match
+  prompt: Translate what the screen says into what it means.
+  pairs:
+    - left: Name not found
+      right: DNS has no address for it
+    - left: Connection refused
+      right: A machine replied, but no program is listening
+    - left: Timed out
+      right: Nothing replied at all
+  extras: [The page has moved to a new name]
+  explanation: Each message belongs to one point of the trip. The first is about the name, the second about the program, the third about the machine or the way to it.
+
+- type: blanks
+  prompt: The website is down. Mara checks each point and writes down what she learns. Complete her notes.
+  text: |
+    - `nslookup` shows the right address, so the {{name}} is fine.
+    - Port 22 connects, so the {{machine}} is on.
+    - Port 443 refuses at once, so the {{program}} is not listening.
+  bank: [packet, firewall]
+  explanation: Three points, three checks, and only the last one fails. A firewall would usually have stayed silent instead of refusing.
+
+- type: text
+  prompt: "Jonas asks for help with his shop. Before anything else, you want to know which address `books.example` leads to. Type the command from this chapter."
+  answers: [nslookup books.example]
+  hint: It is the name of the program, followed by the name of the website.
+  explanation: Then compare the reply with the address of his server. If they differ, you have found the problem in ten seconds.
+
+- type: categorize
+  prompt: Which point of the trip is to blame?
+  groups:
+    - name: Name
+      items:
+        - One customer types `bakry.example`
+        - "`nslookup` shows the address of last year's server"
+    - name: Machine
+      items:
+        - The address is right, but every port stays silent
+        - Someone unplugged the server
+    - name: Program
+      items:
+        - The server was restarted, and nobody started the shop again
+        - The address is right and mail arrives, but the website refuses
+  explanation: Once the address is known to be right, a single answer from any port clears the machine too. What is left after that is the program.
+
+- type: order
+  prompt: A message says only "your website does not work". Put the checks in the order that never wastes a step.
+  items:
+    - Ask `nslookup` which address the name leads to
+    - Compare it with the address of the server
+    - Knock on port 443 at that address
+    - Restart the web program if the port refused
+  explanation: Each step needs the one before. Without the address you do not know where to knock, and without the knock you do not know whether a restart would help.
+
+- type: choice
+  prompt: "Mara has told the firewall to let port 8443 through. Jonas writes: \"`https://bakery.example:8443` works great!\" What can you be sure of?"
+  options:
+    - text: DNS has an address for the name
+      correct: true
+    - text: Some program is listening on port 8443
+      correct: true
+    - text: The shop on port 443 works too
+      why: That is another program, and it may have stopped.
+    - text: The blog has an address of its own
+      why: The same address can serve many ports.
+  explanation: To see the page, Jonas needed the name, the machine and that one program. Nothing here says anything about the other programs on the server.
+
+- type: choice
+  prompt: Suppose Mara moves her website to a new server with a new address, and she writes that address in her name server. What leads people to the new server without any other change?
+  options:
+    - text: The link `https://bakery.example` on her flyers
+      correct: true
+    - text: A QR code on the paper bags that opens `https://bakery.example/menu`
+      correct: true
+    - text: A bookmark to `https://203.0.113.24`
+      why: The number does not follow the website. It leads to the old machine, or later to a stranger.
+    - text: The mail of the flour mill, which is set to send to `203.0.113.24:25`
+      why: Someone wrote the number down, so it stays behind.
+  explanation: Everything that uses the name survives the move, because the name is looked up again. Everything that uses the number stays behind.
+
+- type: number
+  prompt: The settings of a name count the time limit for remembered answers in seconds. For `bakery.example` it is 7200. If Mara switches the name to a new server, for how many hours must the old one keep running at least, so that everybody who uses the name finds an open shop?
+  answer: 7200 / 3600
+  unit: hours
+  hint: An hour has 3600 seconds.
+  explanation: A resolver may have learned the old address one second before the switch and may keep it for the full 7200 seconds, which is 2 hours. That is the minimum. A few programs ignore the limit, so in real life she would leave the old server on for a day or two.
+
+- type: choice
+  prompt: Suppose she moves and is too impatient. Half an hour after switching the name she stops the web program on the old server, but leaves the machine on. `nslookup` shows her the new address, and the shop opens for her and for most people. One customer reports "connection refused". What is the best explanation?
+  options:
+    - text: The web program on the new server has stopped
+      why: Then the shop would open for nobody.
+    - text: The customer's phone still goes to the old address
+      correct: true
+    - text: The name server gives out two addresses at random
+      why: The new address was written in place of the old one, so there is only one.
+    - text: A firewall blocks this customer
+      why: A firewall usually causes silence, and this was a refusal.
+  hint: Which machine do you think refused?
+  explanation: The error points at a program, but the cause is the name. The old machine replied, truthfully, that no web program is listening there. This is why you start on the left, even when the error seems to tell you the answer.
+
+- type: choice
+  prompt: One office cannot open the shop. A recording at the server shows that its packets arrive on port 443, and that the server answers every one of them. The office never receives an answer. Which field of the office's packets is the first suspect?
+  options:
+    - text: The "to" address
+      why: The packets reached the right machine.
+    - text: The "to" port
+      why: The packets arrived on the port of the web program.
+    - text: The "from" address
+      correct: true
+    - text: The name of the website
+      why: The name had done its job before the packet was sent.
+  hint: Everything needed for the way there has worked.
+  explanation: The way there is fine, so look at the way back. The server sends its answers to the "from" address. If that is wrong, somebody else gets them. In the next chapter you will meet the box in the office that writes this address.

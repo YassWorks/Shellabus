@@ -1,0 +1,194 @@
+/* Typography of course content. `.flow` spaces blocks inside a callout. */
+@layer components {
+  .content {
+    overflow-wrap: break-word;
+    line-height: 1.7;
+  }
+
+  .content :is(p, ul, ol, blockquote) {
+    margin-block: 1.1em;
+  }
+
+  .flow :is(p, ul, ol) {
+    margin-block: 0.6em;
+  }
+
+  .content :is(h1, h2, h3, h4) {
+    margin-block: 1.9em 0.6em;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .content h1,
+  .content h2 {
+    font-size: 1.4em;
+  }
+
+  .content h3 {
+    font-size: 1.18em;
+  }
+
+  .content h4 {
+    font-size: 1.05em;
+  }
+
+  .content :is(ul, ol) {
+    padding-inline-start: 1.5em;
+  }
+
+  .content ul {
+    list-style: disc;
+  }
+
+  .content ol {
+    list-style: decimal;
+  }
+
+  .content li {
+    margin-block: 0.4em;
+    padding-inline-start: 0.25em;
+  }
+
+  .content li::marker {
+    color: var(--muted-foreground);
+  }
+
+  .content li > :is(ul, ol, p) {
+    margin-block: 0.4em;
+  }
+
+  .content .contains-task-list {
+    list-style: none;
+    padding-inline-start: 0.25em;
+  }
+
+  .content .task-list-item input {
+    margin-inline-end: 0.6em;
+    accent-color: var(--success);
+  }
+
+  .content a {
+    text-decoration: underline;
+    text-decoration-color: var(--muted-foreground);
+    text-underline-offset: 0.2em;
+  }
+
+  .content strong {
+    font-weight: 600;
+  }
+
+  .content :not(pre) > code {
+    border-radius: var(--radius-sm);
+    background: var(--muted);
+    padding: 0.15em 0.4em;
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+  }
+
+  .content blockquote {
+    border-block: 1px solid var(--border);
+    padding: 0.9em 0;
+    color: var(--muted-foreground);
+  }
+
+  .content hr {
+    margin-block: 2.2em;
+  }
+
+  .content .callout {
+    margin-block: 1.4em;
+  }
+
+  .content .code-block {
+    position: relative;
+    margin-block: 1.4em;
+  }
+
+  .content .code-block pre {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    padding: 1em 3.25em 1em 1.1em;
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    line-height: 1.65;
+    outline-color: var(--ring);
+  }
+
+  .content .table-scroll,
+  .content .diagram {
+    margin-block: 1.4em;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  .content table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94em;
+    line-height: 1.5;
+  }
+
+  .content :is(th, td) {
+    padding: 0.65em 1em;
+    text-align: start;
+    vertical-align: top;
+
+    @media (width < 40rem) {
+      padding-inline: 0.7em;
+    }
+  }
+
+  .content th {
+    background: var(--card);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .content tbody tr {
+    border-top: 1px solid var(--border);
+  }
+
+  .content .diagram {
+    padding: 1.25em;
+  }
+
+  .content .diagram > div {
+    margin-inline: auto;
+  }
+
+  .content .diagram svg {
+    display: block;
+    width: 100%;
+    max-width: none !important;
+    height: auto;
+  }
+
+  .content .katex-display {
+    margin-block: 1.4em;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.25em;
+  }
+
+  .content .katex {
+    font-size: 1.12em;
+  }
+
+  .content > :first-child,
+  .content .flow > :first-child {
+    margin-top: 0;
+  }
+
+  .content > :last-child,
+  .content .flow > :last-child {
+    margin-bottom: 0;
+  }
+}

@@ -1,0 +1,64 @@
+- type: choice
+  prompt: Which of these could be the IP address of a machine?
+  options:
+    - text: "`198.51.100.230`"
+      correct: true
+    - text: "`198.51.100`"
+      why: Only three numbers. An IP address always has four.
+    - text: "`198.51.100.256`"
+      why: So close. Each number stops at 255.
+    - text: "`bakery.example`"
+      why: This is a name. It helps people, but packets are delivered by number.
+  explanation: Four numbers, each from 0 to 255. All other shapes are either incomplete or impossible.
+
+- type: blanks
+  prompt: A customer asks Mara's server, 203.0.113.24, for the front page. The packet arrives with the "from" address 192.0.2.50. Fill in the packet that brings the page back.
+  text: |
+    | From | To |
+    | --- | --- |
+    | {{203.0.113.24}} | {{192.0.2.50}} |
+  bank: [198.51.100.7]
+  hint: Who is sending this packet?
+  explanation: The answer travels the other way, so the server is now the sender. 198.51.100.7 belongs to Mara's own visit and has nothing to do with this customer.
+
+- type: choice
+  prompt: "Mara mistypes the address of her server, 203.0.113.24, in four different ways. Which typo can never reach any machine at all?"
+  options:
+    - text: "`203.0.113.42`"
+      why: Two digits swapped, but it is a possible address. It may belong to somebody else.
+    - text: "`203.0.113.274`"
+      correct: true
+    - text: "`203.0.113.224`"
+      why: One digit too many, but 224 is still below 255.
+    - text: "`203.0.113.2`"
+      why: A digit is missing, and still this is a possible address.
+  explanation: 274 is above 255, so this is not an address, and her browser will not even try. The other three follow the rules, which makes them more dangerous. They look fine and lead somewhere else.
+
+- type: order
+  prompt: Put one visit to a website in order.
+  items:
+    - The phone writes two addresses on a packet with its request
+    - The packet travels to the "to" address
+    - The server reads the "from" address
+    - The server sends back packets with the two addresses swapped
+  explanation: The server can only fill in the "to" field of its answer after it has read the "from" field of the request.
+
+- type: number
+  prompt: The size of data is measured in bytes. A photo of 300,000 bytes travels in packets that carry 1,500 bytes each, and three packets get lost on the way. How many bytes of the photo have to be sent again?
+  answer: 3 * 1500
+  unit: bytes
+  hint: What happens to the packets that did arrive?
+  explanation: Only the three lost pieces travel again, which is 4,500 bytes instead of 300,000. This is why the photo is cut up in the first place.
+
+- type: choice
+  prompt: A prankster sends packets to Mara's server. In the "from" field he writes the address of his neighbor instead of his own. Where do the replies of the server go?
+  options:
+    - text: To the prankster
+      why: The server has no way to know where the packet really came from.
+    - text: To the neighbor
+      correct: true
+    - text: Nowhere, because the server notices the trick
+      why: The server has nothing to compare the address with. It takes the packet at its word.
+    - text: To both of them
+      why: A packet has room for one "to" address.
+  explanation: The server replies to the "from" address, whatever it says. This trick is real. Attackers use it to bury somebody in replies to questions they never asked.

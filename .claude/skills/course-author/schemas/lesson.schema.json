@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "The front matter of lesson.md",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "minutes": {
+      "description": "How long the lesson takes, in minutes.",
+      "type": "number",
+      "minimum": 0,
+      "pattern": "^\\d+(\\.\\d+)?$"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "additionalProperties": false
+}

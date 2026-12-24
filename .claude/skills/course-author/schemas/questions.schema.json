@@ -1,0 +1,553 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "questions.yaml",
+  "type": "array",
+  "items": {
+    "anyOf": [
+      {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "choice"
+          },
+          "prompt": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "description": "The question, in markdown."
+          },
+          "hint": {
+            "description": "Help the learner can ask for before checking.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "explanation": {
+            "description": "Why the answer is right and the tempting mistake is wrong.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "options": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "correct": {
+                  "type": "boolean",
+                  "pattern": "^(true|false)$"
+                },
+                "why": {
+                  "description": "Shown next to this option after checking.",
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "multiple": {
+            "description": "Always show checkboxes.",
+            "type": "boolean",
+            "pattern": "^(true|false)$"
+          },
+          "shuffle": {
+            "description": "Set to false to keep the written order.",
+            "type": "boolean",
+            "pattern": "^(true|false)$"
+          }
+        },
+        "required": [
+          "type",
+          "prompt",
+          "options"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "blanks"
+          },
+          "prompt": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "description": "The question, in markdown."
+          },
+          "hint": {
+            "description": "Help the learner can ask for before checking.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "explanation": {
+            "description": "Why the answer is right and the tempting mistake is wrong.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "text": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "description": "Markdown with blanks such as `{{80}}` or `{{80|eighty}}`. Use `|`."
+          },
+          "bank": {
+            "description": "Wrong words. The learner then picks from a bank instead of typing.",
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "caseSensitive": {
+            "type": "boolean",
+            "pattern": "^(true|false)$"
+          }
+        },
+        "required": [
+          "type",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "text"
+          },
+          "prompt": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "description": "The question, in markdown."
+          },
+          "hint": {
+            "description": "Help the learner can ask for before checking.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "explanation": {
+            "description": "Why the answer is right and the tempting mistake is wrong.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "answers": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            },
+            "description": "Every accepted answer. The first one is shown to the learner."
+          },
+          "caseSensitive": {
+            "type": "boolean",
+            "pattern": "^(true|false)$"
+          }
+        },
+        "required": [
+          "type",
+          "prompt",
+          "answers"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "match"
+          },
+          "prompt": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "description": "The question, in markdown."
+          },
+          "hint": {
+            "description": "Help the learner can ask for before checking.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "explanation": {
+            "description": "Why the answer is right and the tempting mistake is wrong.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "pairs": {
+            "minItems": 2,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "left": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "right": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "left",
+                "right"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "extras": {
+            "default": [],
+            "description": "Wrong options for the right column.",
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "required": [
+          "type",
+          "prompt",
+          "pairs"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "order"
+          },
+          "prompt": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "description": "The question, in markdown."
+          },
+          "hint": {
+            "description": "Help the learner can ask for before checking.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "explanation": {
+            "description": "Why the answer is right and the tempting mistake is wrong.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "items": {
+            "minItems": 3,
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            },
+            "description": "The items in the correct order. The learner sees them shuffled."
+          }
+        },
+        "required": [
+          "type",
+          "prompt",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "categorize"
+          },
+          "prompt": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "description": "The question, in markdown."
+          },
+          "hint": {
+            "description": "Help the learner can ask for before checking.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "explanation": {
+            "description": "Why the answer is right and the tempting mistake is wrong.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "groups": {
+            "minItems": 2,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "items": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "items"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "type",
+          "prompt",
+          "groups"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "number"
+          },
+          "prompt": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "description": "The question, in markdown."
+          },
+          "hint": {
+            "description": "Help the learner can ask for before checking.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "explanation": {
+            "description": "Why the answer is right and the tempting mistake is wrong.",
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "answer": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "description": "A number or an expression such as `2^6`."
+          },
+          "tolerance": {
+            "default": "0",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "How far off an answer may be: absolute (`0.01`) or relative (`1%`).",
+            "pattern": "^\\d+(\\.\\d+)?\\s*%?$"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          },
+          "keys": {
+            "default": "basic",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "basic",
+                  "scientific"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    ".",
+                    "+",
+                    "-",
+                    "*",
+                    "/",
+                    "^",
+                    "(",
+                    ")",
+                    "sqrt",
+                    "%",
+                    "mod",
+                    "abs",
+                    "log",
+                    "ln",
+                    "log2",
+                    "sin",
+                    "cos",
+                    "tan",
+                    "pi",
+                    "e"
+                  ]
+                }
+              }
+            ]
+          },
+          "angle": {
+            "default": "rad",
+            "type": "string",
+            "enum": [
+              "rad",
+              "deg"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "prompt",
+          "answer"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  }
+}

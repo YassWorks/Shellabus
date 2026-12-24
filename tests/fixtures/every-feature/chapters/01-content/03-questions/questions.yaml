@@ -1,0 +1,86 @@
+- type: choice
+  prompt: Which address is private?
+  options:
+    - text: "`10.0.0.5`"
+      correct: true
+    - text: "`8.8.8.8`"
+      why: This one is public. It belongs to Google's DNS service.
+    - text: "`1.1.1.1`"
+  hint: Private ranges start with 10.
+  explanation: Everything that starts with `10.` is reserved for private networks.
+
+- type: choice
+  prompt: Which of these are private addresses?
+  options:
+    - text: 10.0.0.5
+      correct: true
+    - text: 192.168.1.20
+      correct: true
+    - text: 8.8.8.8
+      why: This one is public.
+  explanation: The 10.x.x.x and 192.168.x.x ranges are reserved for private networks.
+
+- type: blanks
+  prompt: Complete the config and the table.
+  text: |
+    HTTP uses port {{80|eighty}}.
+
+    ```nginx
+    server {
+      listen {{443}} ssl;
+    }
+    ```
+
+    | Service | Port |
+    | --- | --- |
+    | SSH | {{22}} |
+  explanation: These three ports are the ones you meet most.
+
+- type: blanks
+  text: |
+    {{DNS}} turns names into addresses, and {{DHCP}} hands out addresses.
+  bank: [HTTP]
+  explanation: HTTP only starts once both have done their work.
+
+- type: text
+  prompt: What does DNS stand for?
+  answers: [Domain Name System, Domain Name Service]
+  explanation: It turns names people remember into addresses machines use.
+
+- type: match
+  prompt: Link each protocol to its job.
+  pairs:
+    - left: DNS
+      right: Turns names into addresses
+    - left: DHCP
+      right: Hands out addresses
+    - left: HTTP
+      right: Carries web pages
+  extras: [Encrypts traffic]
+  explanation: DHCP gives you an address. DNS finds everyone else's.
+
+- type: order
+  prompt: What happens when you open a website?
+  items:
+    - The browser asks DNS for the address
+    - DNS replies with an IP address
+    - The browser connects to that address
+    - The server sends the page
+  explanation: No connection is possible until the name becomes an address.
+
+- type: categorize
+  prompt: Private or public?
+  groups:
+    - name: Private
+      items: [10.1.2.3, 192.168.0.1]
+    - name: Public
+      items: [8.8.8.8, 1.1.1.1]
+  explanation: Private ranges never appear on the open internet.
+
+- type: number
+  prompt: How many addresses are in a /26 network?
+  answer: 2^6
+  unit: addresses
+  keys: scientific
+  hint: A /26 leaves 6 bits free.
+  explanation: "32 - 26 = 6 free bits, and $$2^6 = 64$$."

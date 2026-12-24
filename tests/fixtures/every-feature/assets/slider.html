@@ -1,0 +1,15 @@
+<label for="bits">Free bits: <output id="bits-out">8</output></label>
+<input id="bits" type="range" min="0" max="16" value="8">
+<p>Addresses: <strong id="size">256</strong></p>
+<style>
+  body { font: 16px/1.5 var(--font-sans); padding: 16px }
+  input { width: 100%; accent-color: var(--primary) }
+  strong { color: var(--success); font-size: 28px }
+</style>
+<script>
+  const bits = document.getElementById("bits");
+  bits.oninput = () => {
+    document.getElementById("bits-out").value = bits.value;
+    document.getElementById("size").textContent = 2 ** bits.value;
+  };
+</script>

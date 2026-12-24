@@ -1,0 +1,12 @@
+.claude
+.next
+out
+public
+pnpm-lock.yaml
+src/components/ui
+*.md
+*.yaml
+!pnpm-workspace.yaml
+!.github/**/*.yaml
+courses
+tests/fixtures

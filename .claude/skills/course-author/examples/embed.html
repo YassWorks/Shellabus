@@ -1,0 +1,60 @@
+<style>
+  body { padding: 20px 16px; }
+  h2 { margin: 0; font: 600 1.75rem/1.2 var(--font-mono); }
+  label { display: block; margin-top: 4px; color: var(--muted-foreground); }
+  input { width: 100%; height: 44px; margin: 4px 0 12px; accent-color: var(--primary); cursor: pointer; }
+  .bits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .number { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; }
+  .bit { height: 26px; border: 1px solid var(--border); border-radius: 3px; background: var(--muted); }
+  .bit.free { border-color: var(--success); background: var(--success); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 18px; color: var(--muted-foreground); font-size: 0.9375rem; }
+  .key span::before { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 3px; background: var(--muted); content: ""; }
+  .key .free::before { background: var(--success); }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px 20px; margin: 0; }
+  dt { color: var(--muted-foreground); font-size: 0.9375rem; }
+  dd { margin: 0; font: 600 1.5rem/1.3 var(--font-mono); }
+</style>
+
+<h2>192.168.<output id="third">10</output>.0/<output id="prefix">24</output></h2>
+<label for="slider">Number after the slash</label>
+<input id="slider" type="range" min="16" max="30" value="24">
+
+<div class="bits" id="bits" aria-hidden="true"></div>
+<p class="key"><span id="fixed-text">24 bits fixed</span><span class="free" id="free-text">8 bits free</span></p>
+
+<dl aria-live="polite">
+  <div><dt>Addresses</dt><dd id="addresses">256</dd></div>
+  <div><dt>Machines that fit</dt><dd id="machines">254</dd></div>
+</dl>
+
+<script>
+  const byId = (id) => document.getElementById(id);
+  const bits = Array.from({ length: 32 }, () => {
+    const bit = document.createElement("div");
+    bit.className = "bit";
+    return bit;
+  });
+  for (let start = 0; start < 32; start += 8) {
+    const number = document.createElement("div");
+    number.className = "number";
+    number.append(...bits.slice(start, start + 8));
+    byId("bits").append(number);
+  }
+
+  function show() {
+    const fixed = Number(byId("slider").value);
+    const free = 32 - fixed;
+    const addresses = 2 ** free;
+    byId("prefix").textContent = fixed;
+    // The first address of a block has only zeros in its free bits.
+    byId("third").textContent = fixed >= 24 ? 10 : 10 & (256 - 2 ** (24 - fixed));
+    byId("slider").setAttribute("aria-valuetext", `slash ${fixed}, ${addresses} addresses`);
+    byId("fixed-text").textContent = `${fixed} bits fixed`;
+    byId("free-text").textContent = `${free} bits free`;
+    byId("addresses").textContent = addresses.toLocaleString("en");
+    byId("machines").textContent = (addresses - 2).toLocaleString("en");
+    bits.forEach((bit, i) => bit.classList.toggle("free", i >= fixed));
+  }
+  byId("slider").addEventListener("input", show);
+  show();
+</script>

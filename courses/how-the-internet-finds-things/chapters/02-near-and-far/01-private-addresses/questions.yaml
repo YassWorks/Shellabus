@@ -1,0 +1,79 @@
+- type: categorize
+  prompt: Private or public?
+  groups:
+    - name: Private
+      items: [192.168.0.14, 10.200.3.4, 172.20.5.5]
+    - name: Public
+      items: [203.0.113.24, 172.40.1.1, 11.0.0.5]
+  hint: Compare the second number as carefully as the first.
+  explanation: Two of these are easy to get wrong. 172.40.1.1 lies above 172.31.255.255, where the private range ends. And the first range covers only addresses that start with exactly 10, so 11.0.0.5 is public.
+
+- type: choice
+  prompt: Mara, her assistant and two guests open `bakery.example` over the wifi of the shop. Which "from" addresses does the web server see?
+  options:
+    - text: "`198.51.100.7` four times"
+      correct: true
+    - text: Four addresses that start with `192.168.10`
+      why: Those are private. An answer to one of them would be thrown away on the internet.
+    - text: "`192.168.10.1` four times"
+      why: That is the router, but its address on the inside.
+    - text: Four different public addresses
+      why: The internet provider gave the shop only one.
+  explanation: The router puts its own public address on every packet that leaves the shop. For the server, four people look like one visitor with a lot of questions.
+
+- type: choice
+  prompt: "Mara tries out a new menu page on her laptop and sends Jonas a link: `http://192.168.10.23/menu`. He clicks on it at home, on his laptop. What happens?"
+  options:
+    - text: He sees the menu, because the address is correct
+      why: It is correct in the shop only.
+    - text: His browser asks his own laptop for the menu
+      correct: true
+    - text: The packet reaches the router of the shop, which drops it
+      why: It never gets that far. A private address does not lead out of his home.
+    - text: The resolver replies that the name is unknown
+      why: There is no name in this link, so DNS is not asked.
+  hint: Who has that address where Jonas is?
+  explanation: His laptop happens to have the same private address, so the link leads right back to the machine he is sitting at. No menu lives there. For Mara to share the page, it has to be on her web server.
+
+- type: order
+  prompt: The till checks a card payment with a bank on the internet. Put the trip in order.
+  items:
+    - The till sends a packet with its private "from" address
+    - The router notes who asked and puts in its public address
+    - The bank replies to the public address of the shop
+    - The router looks in its notes
+    - The answer reaches the till
+  explanation: The note is written first and read last. Without it, the router could not tell whether the answer is for the till, the printer or the laptop.
+
+- type: choice
+  prompt: The internet connection of the shop fails for an afternoon. Can the till still send receipts to the printer?
+  options:
+    - text: Yes, both are inside the shop
+      correct: true
+    - text: No, addresses only work with internet
+      why: Private addresses are made for exactly this, and they need nobody outside.
+    - text: No, the router has to swap the addresses first
+      why: The router only swaps addresses on packets that leave the shop.
+    - text: Only if the printer gets a public address
+      why: That would help machines outside, not the till next to it.
+  explanation: The packet goes from 192.168.10.5 to 192.168.10.9 and never leaves the building. A broken line to the outside does not matter to it.
+
+- type: number
+  prompt: Mara's shop has 9 devices behind its router. At home she has 5 more behind another one. Each router has a public address of its own. And she rents the web server. How many public addresses is she using in total?
+  answer: 1 + 1 + 1
+  unit: public addresses
+  hint: Which of these machines show themselves to the internet?
+  explanation: One for the router in the shop, one for the router at home, and one for the web server. The 14 devices hide behind the first two.
+
+- type: choice
+  prompt: To save money, Mara wants to run the website on an old laptop in the back office. She changes nothing in the router, and points the name to `198.51.100.7`. What happens when a customer opens the site?
+  options:
+    - text: It works, because the router knows the address of the laptop
+      why: It knows many devices, but nothing tells it that this packet is for the laptop.
+    - text: The router drops the packet, because nobody inside asked for it
+      correct: true
+    - text: The packet goes to every device in the shop
+      why: The router passes on only what it can match with its notes.
+    - text: DNS refuses to give out the address
+      why: It is an ordinary public address, and DNS does not check what is behind it.
+  explanation: The name leads to the router and the packet arrives there, but it finds no note. An exception in the router could send port 443 to the laptop. Then the whole shop would depend on an old laptop, which is one reason to pay for a server.

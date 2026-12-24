@@ -1,0 +1,124 @@
+- type: categorize
+  prompt: Four devices join the second shop. Which network is each one in?
+  groups:
+    - name: Staff
+      items: [192.168.40.12, 192.168.40.61]
+    - name: Guests
+      items: [192.168.40.66, 192.168.40.120]
+  hint: The border is at 64.
+  explanation: 61 and 66 look like neighbors, but the border between the two blocks runs right between them.
+
+- type: number
+  prompt: How many guest phones can use the wifi at the same time? The router needs one address in the guest network for itself.
+  answer: 2^(32-26) - 2 - 1
+  unit: phones
+  explanation: A /26 has 64 addresses. The first and the last are taken, and the router uses one more. That leaves 61.
+
+- type: choice
+  prompt: On the first day Mara forgets the rule in the router. A guest at 192.168.40.70 tries to open a page on the till at 192.168.40.10. What can happen?
+  options:
+    - text: The phone calls out for the till directly, and the till replies
+      why: The till is in another block, so the phone does not treat it as a neighbor.
+    - text: The router passes the packet on, and the guest sees the page
+      correct: true
+    - text: Nothing, because private addresses cannot be used between networks
+      why: They work everywhere inside the building, wherever the router passes packets on.
+    - text: The router drops the packet, because nobody in the staff network asked for it
+      why: That protects the shop from strangers on the internet. Between its own networks a router usually passes packets on.
+  explanation: A different block means that the phone asks the router, and the router knows both networks. The plan only protects the till once the router is told to say no.
+
+- type: blanks
+  prompt: A guest opens `https://bakery.example` on a phone with the address 192.168.40.70. Fill in the packet after it has left the shop.
+  text: |
+    | Field | Value |
+    | --- | --- |
+    | From, address | {{198.51.100.90}} |
+    | To, address | {{203.0.113.24}} |
+    | To, port | {{443}} |
+  hint: Two things happened on the way out. A name was looked up, and an address was swapped.
+  explanation: DNS turned the name into 203.0.113.24, https means port 443, and the router put its own public address in the "from" field.
+
+- type: order
+  prompt: The guest's phone has never visited the website before. Put everything in order.
+  items:
+    - The phone learns that the name means 203.0.113.24
+    - The phone sees that 203.0.113.24 is not in its network
+    - The phone hands its request to the router
+    - The router puts its public address in the "from" field
+    - The web program on port 443 receives the request
+  explanation: First a name becomes a number. Then the number turns out to be far away. Then the router takes over.
+
+- type: number
+  prompt: Mara splits the free block `192.168.40.128/26` into two halves of the same size, one for cameras and one for speakers. Which number belongs after the slash of the two new networks?
+  answer: 27
+  hint: Half the addresses means one more fixed bit.
+  explanation: One more fixed bit turns one block of 64 into two blocks of 32.
+
+- type: text
+  prompt: The cameras get the first half of `192.168.40.128/26`, and the speakers get the second half. Write the network of the speakers in the short form, with a slash.
+  answers: [192.168.40.160/27]
+  hint: Where does the second block of 32 begin?
+  explanation: The first half runs from 128 to 159, so the second one starts at 160. Both halves are a /27.
+
+- type: choice
+  prompt: The till of the second shop has the address 192.168.40.10. The new assistant types 25 instead of 26 as its network size. Which statements are true for this till now?
+  options:
+    - text: It treats 192.168.40.100 as a neighbor
+      correct: true
+    - text: It thinks its network has 128 addresses
+      correct: true
+    - text: It can no longer open any website
+      why: Websites are far away with a /25 too, so the till still asks the router.
+    - text: It needs a new public address
+      why: The public address belongs to the router and does not depend on the size of a network inside.
+  explanation: With a /25 the block runs from 0 to 127 and swallows the guests, at least in the mind of the till. It would call out for them directly, and nobody would reply.
+
+- type: choice
+  prompt: The second shop wants to print on the receipt printer of the first one, at 192.168.10.9. It never works. Why?
+  options:
+    - text: The first shop uses a /24 and the second one a /26
+      why: Networks of different sizes can talk to each other without trouble, if packets find the way.
+    - text: That address only means something inside the first shop
+      correct: true
+    - text: The printer has no name in DNS
+      why: They use its number, so no name is needed.
+    - text: The router of the second shop has another public address
+      why: That is normal, and it is how the two shops reach any website.
+  explanation: 192.168.10.9 is private, so no packet for it travels across the internet. In the second shop the number leads to nobody.
+
+- type: match
+  prompt: Four complaints on a busy Saturday. Link each one to its most likely cause.
+  pairs:
+    - left: Full signal, but no page opens on the 62nd phone
+      right: The network has no free address
+    - left: Every website opens, except for one that moved an hour ago
+      right: An old answer is still remembered
+    - left: The site refuses at once, and other ports on the server connect
+      right: A program has stopped
+    - left: Nothing outside the shop opens, but receipts still print
+      right: The line to the outside is down
+  extras: [Two machines share one address]
+  explanation: Each complaint tells you what still works, and that is the useful half. It clears every step before the one that failed.
+
+- type: choice
+  prompt: |
+    Last one. This morning somebody typed these settings into the till:
+
+    ```yaml
+    address: 192.168.40.10
+    size: /26
+    router: 192.168.40.65
+    ```
+
+    It prints receipts without trouble, but it cannot reach the bank. The guests browse happily on their phones. What is wrong?
+  options:
+    - text: The address of the router is the one for the guests
+      correct: true
+    - text: The size should be /24, like in the first shop
+      why: The staff network of this shop is a /26, exactly as in the plan.
+    - text: Another machine has the address of the till
+      why: Then the receipts would go astray now and then too.
+    - text: The line to the internet is down
+      why: The guests use the same line, and it works for them.
+  hint: Which block does each of the two addresses belong to?
+  explanation: For the printer the till needs no router. For the bank it does, and 65 lies in the block of the guests, so the till cannot reach it. The right one is 192.168.40.1. You found a mistake in a network you have never seen, by asking what still works.

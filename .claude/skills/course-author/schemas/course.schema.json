@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "course.yaml",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "number",
+      "enum": [
+        1
+      ],
+      "description": "Version of the course format."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Identifies the course. Changing it separates the course from saved progress."
+    },
+    "title": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "description": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "version": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "author": {
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "language": {
+      "default": "en",
+      "type": "string",
+      "description": "Language code such as `en` or `pt-BR`.",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]+)*$"
+    },
+    "direction": {
+      "default": "ltr",
+      "type": "string",
+      "enum": [
+        "ltr",
+        "rtl"
+      ]
+    },
+    "cover": {
+      "description": "Path of the cover image, from the course root.",
+      "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "id",
+    "title",
+    "description"
+  ],
+  "additionalProperties": false
+}

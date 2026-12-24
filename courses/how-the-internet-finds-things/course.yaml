@@ -1,0 +1,8 @@
+format: 1
+id: how-the-internet-finds-things
+title: How the internet finds things
+description: Type a name, and a page arrives from a machine you have never seen. Follow that trip step by step, and learn to say which step broke.
+version: 1.0.0
+author: Shellabus
+language: en
+cover: assets/cover.svg

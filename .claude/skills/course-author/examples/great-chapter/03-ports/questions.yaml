@@ -1,0 +1,83 @@
+- type: match
+  prompt: Mara has three jobs to do. Which port will the packets of each one carry?
+  pairs:
+    - left: Take card payments that nobody can read along
+      right: "443"
+    - left: Receive an invoice from the mail server of the flour mill
+      right: "25"
+    - left: Restart a program on the server from her kitchen table
+      right: "22"
+  extras: ["80"]
+  explanation: Port 80 also carries websites, but without encryption. Anyone along the way could read the card numbers.
+
+- type: blanks
+  prompt: Mara adds a recipe blog to the same server. The shop should open with a plain `https://` link. Complete the settings of both programs.
+  text: |
+    ```yaml
+    shop:
+      address: 203.0.113.24
+      port: {{443}}
+    blog:
+      address: {{203.0.113.24}}
+      port: 8443
+    ```
+  explanation: One machine, one address, two programs. Only the port tells them apart. The shop gets 443, because that is the port a browser uses when nobody types one.
+
+- type: text
+  prompt: Mara also tries out a photo gallery. It has encryption, and it listens on port 9000 of `bakery.example`. Type the link she sends to Jonas.
+  answers: ["https://bakery.example:9000", "https://bakery.example:9000/"]
+  hint: Start with https, and end with the port.
+  explanation: Without the last part, his browser would fill in 443 and open the shop.
+
+- type: choice
+  prompt: Every shop, blog and mail here is a program of its own. Which pairs can run at the same time, without a conflict?
+  options:
+    - text: The shop on `203.0.113.24:443` and the blog on `203.0.113.24:8443`
+      correct: true
+    - text: The shop on `203.0.113.24:443` and another shop on `203.0.113.30:443`
+      correct: true
+    - text: The shop on `203.0.113.24:443` and the blog on `203.0.113.24:443`
+      why: Whichever starts second will say "address already in use".
+    - text: The mail on `203.0.113.24:25` and the blog on `203.0.113.24:25`
+      why: The port is taken, no matter what kind of program holds it.
+  explanation: What must be unique is the address together with the port. The same port at another address is another door.
+
+- type: categorize
+  prompt: Customers and tests report four different things. Sort them by what they tell you about the machine.
+  groups:
+    - name: A machine replied
+      items:
+        - Connection refused after half a second
+        - The page opens, but one photo is missing
+    - name: Nothing came back
+      items:
+        - "`curl` knocks for a minute and hears nothing"
+        - The connection timed out
+  explanation: A refusal is a reply, and so is a page with a hole in it. Only silence leaves you wondering whether there is a machine at all.
+
+- type: choice
+  prompt: The website stops working. The name still leads to 203.0.113.24, which is the right address. Port 443 refuses at once. Port 22 connects. What is broken?
+  options:
+    - text: The program that shows the website
+      correct: true
+    - text: The name in DNS
+      why: It still leads to the right address.
+    - text: The server, which has lost power
+      why: A machine without power cannot refuse anything, and port 22 would be dead as well.
+    - text: The whole network of the company that rents her the server
+      why: Then nothing would come back, not even a refusal.
+  explanation: The name works, the machine is on, and one port answers. What is left is the one program that should be listening on 443.
+
+- type: choice
+  prompt: The blog is running. On the server itself Mara can open it on port 8443. From home she knocks on the right address, `203.0.113.24`. Port 8443 times out after a long wait, while port 443 connects at once. What is the most likely cause?
+  options:
+    - text: The blog program has stopped
+      why: It opens on the server itself. And without a program, the port would refuse instead of staying silent.
+    - text: A firewall throws the packets for port 8443 away
+      correct: true
+    - text: The name leads to the wrong address
+      why: She knocked by number, so the name played no part.
+    - text: DNS does not know port 8443 yet
+      why: DNS turns names into addresses. It knows nothing about ports.
+  hint: One port answers and the other is silent. Who can stay silent for a single port?
+  explanation: The machine is on and the program is listening, but something between them and Mara swallows the packets for one port. That is what a firewall does, and she has to tell it to let 8443 through.

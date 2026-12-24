@@ -1,0 +1,79 @@
+- type: categorize
+  prompt: The till has the address `192.168.10.5/24`. How do its packets get to these addresses?
+  groups:
+    - name: Directly
+      items: [192.168.10.200, 192.168.10.9]
+    - name: Through the router
+      items: [192.168.11.5, 203.0.113.24]
+  explanation: With a /24 the first three numbers must match. 192.168.11.5 differs from the till by a single digit, but it is a digit in the fixed part.
+
+- type: blanks
+  prompt: Mara sets up a second till by hand, in the same network as the first one. Complete its settings.
+  text: |
+    ```yaml
+    address: 192.168.10.6
+    size: /{{24}}
+    router: {{192.168.10.1}}
+    ```
+  bank: ["16", 198.51.100.7]
+  hint: The till can only talk to an address of the router that is inside the shop.
+  explanation: Every machine needs its own address, the size of the network and the inside address of the router. The till could never reach 198.51.100.7 directly, because that address is not in its network. A real settings page also asks for a resolver, often under the name DNS.
+
+- type: choice
+  prompt: The till has 192.168.10.5, the receipt printer has 192.168.10.9 and the label printer has 192.168.10.30. Mara adds a kitchen scale and types in the address `192.168.10.9`. The scale works. What will she notice next?
+  options:
+    - text: The receipt printer fails every now and then
+      correct: true
+    - text: Every machine in the shop loses its connection
+      why: Only the two with the same address get in each other's way.
+    - text: Nothing, because private addresses may repeat
+      why: They repeat from building to building. Inside one network each may exist only once.
+    - text: The label printer stops, because it was added last
+      why: Its address is still its own.
+  hint: Somebody in the shop had that address already.
+  explanation: Two machines now answer to the same address, so some receipts travel to the scale. The fault comes and goes, and it shows up at the printer although the mistake was made at the scale.
+
+- type: number
+  prompt: A machine has the address `192.168.30.150/26`. What is the last number of the first address in its block?
+  answer: 128
+  hint: A /26 has 64 addresses. Count in steps of 64.
+  explanation: The blocks start at 0, 64, 128 and 192. 150 lies between 128 and 191, so its block starts at 128.
+
+- type: choice
+  prompt: All of these machines use a /26. Which pair can talk without the router?
+  options:
+    - text: "`192.168.30.60` and `192.168.30.68`"
+      why: Only 8 apart, but the border at 64 lies between them.
+    - text: "`192.168.30.130` and `192.168.30.190`"
+      correct: true
+    - text: "`192.168.30.10` and `192.168.31.10`"
+      why: The third number is part of the fixed bits, and it differs.
+    - text: "`192.168.30.100` and `192.168.30.200`"
+      why: Blocks 64 to 127 and 192 to 255 are different networks.
+  explanation: 130 and 190 both lie between 128 and 191. What counts is the block, not the distance.
+
+- type: match
+  prompt: Each network cuts the last number into blocks. How large are they?
+  pairs:
+    - left: /25
+      right: "128"
+    - left: /26
+      right: "64"
+    - left: /28
+      right: "16"
+  extras: ["28"]
+  explanation: The block size is two to the power of the free bits. 7, 6 and 4 free bits give 128, 64 and 16.
+
+- type: choice
+  prompt: The flour mill has a bigger office, where one router joins two networks. The laptops are in `192.168.10.0/24`, and they all print to the address `192.168.20.9`. After a repair, one laptop still opens every website but can no longer print. All the others can. What is the likely mistake on this laptop?
+  options:
+    - text: It has the wrong address for the router
+      why: Then no website would open either.
+    - text: Its network size is set to /16
+      correct: true
+    - text: It has lost its public address
+      why: It never had one. Only the router does.
+    - text: Its resolver does not know the printer
+      why: The printer is reached by number, so nothing has to be looked up.
+  hint: For which addresses does it still ask the router?
+  explanation: With a /16 the laptop compares only 192.168 and believes the printer is next door. It calls out for it and never asks the router. Websites have other addresses, so for them it does the right thing.

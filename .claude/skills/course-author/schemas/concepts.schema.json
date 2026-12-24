@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "concepts.yaml, the concept map used while writing a course",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "name": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ]
+      },
+      "plain": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ],
+        "description": "The idea in one plain sentence."
+      },
+      "importance": {
+        "type": "string",
+        "enum": [
+          "core",
+          "supporting",
+          "peripheral"
+        ]
+      },
+      "origin": {
+        "type": "string",
+        "enum": [
+          "source",
+          "basics"
+        ],
+        "description": "`basics` marks something you added because the material assumes it."
+      },
+      "reason": {
+        "description": "For `basics`: why the material needs it.",
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ]
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "needs": {
+        "default": [],
+        "description": "IDs of concepts to teach first.",
+        "type": "array",
+        "items": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "misconceptions": {
+        "default": [],
+        "type": "array",
+        "items": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "taught_in": {
+        "description": "A lesson, such as `basics/subnets`.",
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ]
+      },
+      "tested_in": {
+        "default": [],
+        "description": "Questions, such as `basics/subnets#2`.",
+        "type": "array",
+        "items": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "cut": {
+        "description": "Why the course leaves this out.",
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "plain",
+      "importance",
+      "origin"
+    ],
+    "additionalProperties": false
+  }
+}

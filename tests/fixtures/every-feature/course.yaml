@@ -1,0 +1,7 @@
+format: 1
+id: every-feature
+title: Every feature
+description: One lesson for each thing a course can do.
+version: 1.0.0
+author: Test
+cover: assets/packet.svg

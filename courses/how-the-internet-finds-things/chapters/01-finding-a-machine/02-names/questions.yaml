@@ -1,0 +1,78 @@
+- type: match
+  prompt: Four machines take part when you open a website for the first time. What does each one do?
+  pairs:
+    - left: Your phone
+      right: Wants the page and asks for the address first
+    - left: Resolver
+      right: Finds things out for others
+    - left: Name server
+      right: Holds the official address
+    - left: Web server
+      right: Sends the page
+  extras: [Changes the name when a site moves]
+  explanation: The resolver finds answers, and the name server owns them. When a site moves, the name stays. Only the address behind it changes.
+
+- type: choice
+  prompt: |
+    Jonas runs a bookshop, and nobody can open his website. He asks `nslookup` and sees this:
+
+    ```text
+    Name:     books.example
+    Address:  192.0.2.80
+    ```
+
+    What does he know now?
+  options:
+    - text: The name leads to 192.0.2.80
+      correct: true
+    - text: The website is running at 192.0.2.80
+      why: DNS says where the website should be. It never looks whether anybody is home.
+    - text: The name server is broken
+      why: It gave an answer, and that is its whole job.
+    - text: His phone has the address 192.0.2.80
+      why: This is the address behind the name, so it should belong to his web server.
+  explanation: The lookup works. What he should do next is compare 192.0.2.80 with the address of his server. If they are the same, the problem lies further along.
+
+- type: order
+  prompt: Mara's phone has never opened `bakery.example` before. Put the steps in order.
+  items:
+    - The phone asks the resolver for the address
+    - The resolver asks the name server
+    - The name server replies with 203.0.113.24
+    - The resolver passes the address on to the phone
+    - The phone asks the web server for the page
+  explanation: The page comes last. Until the phone has a number, it has nothing to write in the "to" field.
+
+- type: choice
+  prompt: Her phone now knows the address and is loading twelve photos from the web server. How often do these packets pass through the resolver?
+  options:
+    - text: Never
+      correct: true
+    - text: Once for each photo
+      why: The address is already known, and it is the same for every photo.
+    - text: Once for each packet
+      why: That would make the resolver carry the whole internet.
+    - text: Only on the way back
+      why: The photos go straight to the "from" address of the phone.
+  explanation: The resolver answers a question. It is not a station on the route. The phone and the web server talk directly.
+
+- type: choice
+  prompt: The website of Jonas works perfectly when he types `books.example`. When he types its number, he sees the page of a dentist. What is the most likely reason?
+  options:
+    - text: The name server mixed up two addresses
+      why: Then the name would lead to the dentist too.
+    - text: Several websites share that server
+      correct: true
+    - text: His phone remembers an old address
+      why: He typed the number himself, so nothing was looked up or remembered.
+    - text: Somebody has taken over his website
+      why: His own site still opens by name, exactly as it should.
+  hint: What does the server see when the request holds only a number?
+  explanation: The server uses the name in the request to choose between its websites. Without a name it picks one, and today that was the dentist. This is why a number is no fair test for most sites.
+
+- type: number
+  prompt: An answer for `bakery.example` may be kept for 60 minutes. The resolver learned the old address at 11:45, and a customer's phone got it from there at 11:50. At 12:00 Mara switches the name to a new server. For how many minutes after the switch can this phone still end up at the old one?
+  answer: 60 - 15
+  unit: minutes
+  hint: When did this answer begin to age?
+  explanation: The answer began to age at 11:45, when the resolver learned it, and it is gone at 12:45. The phone got a copy that was already five minutes old, not a fresh hour.
